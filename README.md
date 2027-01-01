@@ -55,6 +55,7 @@ All of the following is defined in `default.json`.
 - Waits 7 days after a release before proposing it (`minimumReleaseAge`), except for pins and digest re-pins, which skip the age gate
 - Auto-merges patch updates, dev-dependency minor updates, GitHub Action updates, package-manager minor and patch updates, and pin or digest updates. Production-dependency minors are grouped as "prod minor" and need a human
 - Never auto-merges `better-auth`, `stripe`, or `@biomejs/biome`
+- Groups `trigger.dev` and every `@trigger.dev/*` package into one PR that needs a human, because the deploy CLI refuses mixed versions
 - Requires approval through the Dependency Dashboard for major updates
 - Pins GitHub Action digests
 - Ignores `pnpm.overrides`, `overrides`, and `pnpm-workspace.overrides` entries, so Renovate never edits the hand-maintained CVE overrides

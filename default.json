@@ -117,6 +117,17 @@
       "platformAutomerge": false
     },
     {
+      "description": "Trigger.dev packages move together. The deploy CLI refuses a build package and an SDK on different versions, and the SDK is a dependency while the build package is a devDependency, so the rules above put them in different groups and only one of them auto-merged. StoryVision's production builds failed for that reason on 2027-01-01, and four more repos held mismatched versions. The merge waits for a human because it redeploys the worker.",
+      "matchPackageNames": [
+        "trigger.dev",
+        "@trigger.dev/**"
+      ],
+      "groupName": "trigger.dev",
+      "groupSlug": "trigger-dev",
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
       "description": "Renovate never edits package-manager override entries (pnpm.overrides, overrides, pnpm-workspace overrides). Those are per-major security floors maintained by hand (transitive-cve-override). Renovate reads a key like brace-expansion@1 as a dependency and proposed cross-major security bumps such as brace-expansion@1 to v5, which removes the default export minimatch 3 needs (crc-ready5-app#207: expand is not a function). allowedVersions cannot fix this for vulnerability PRs, because Renovate appends its generated vulnerability rule (allowedVersions set to the fixed version) after every user packageRule, so the user allowedVersions is overridden. enabled:false survives, because the generated rule sets no enabled flag unless vulnerabilityAlerts.enabled is configured, and it is not here.",
       "matchDepTypes": [
         "pnpm.overrides",
